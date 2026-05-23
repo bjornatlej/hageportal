@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Hagen Vår – Vindernveien 5</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f4f7f2;color:#1a1a1a;max-width:430px;margin:0 auto;min-height:100vh}
+.site-header{background:#2d5a27;padding:14px 16px 12px;display:flex;align-items:center;gap:10px}
+.site-header svg{flex-shrink:0;opacity:.9}
+.site-header h1{font-size:17px;font-weight:600;color:#e8f5e3;line-height:1.2}
+.site-header p{font-size:11px;color:#9fcf97;margin-top:1px}
+.section{padding:14px 14px 0}
+.sec-label{font-size:10.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:#5a7a54;margin-bottom:8px}
+.card{background:#fff;border:0.5px solid #d8e8d4;border-radius:14px;overflow:hidden}
+.photo-wrap{position:relative}
+.photo-wrap img{width:100%;height:210px;object-fit:cover;display:block;background:#e8f5e3}
+.photo-overlay{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(0,0,0,.55));padding:10px 12px}
+.photo-title{font-size:14px;font-weight:600;color:#fff}
+.photo-sub{font-size:11px;color:rgba(255,255,255,.8);margin-top:2px}
+.photo-badge{display:inline-block;background:rgba(255,255,255,.2);border:0.5px solid rgba(255,255,255,.35);border-radius:20px;font-size:10px;color:#fff;padding:2px 8px;margin-bottom:4px}
+.photo-nav{display:flex;gap:8px;padding:10px 12px;border-top:0.5px solid #eef4ec;align-items:center}
+.photo-nav-btn{background:#f2f8f0;border:0.5px solid #c8e0c2;border-radius:20px;font-size:12px;color:#2d5a27;padding:5px 12px;cursor:pointer;font-family:inherit}
+.photo-nav-btn:active{background:#e2f0de}
+.photo-link{font-size:12px;color:#2d5a27;text-decoration:none;font-weight:500}
+.photo-count{font-size:11px;color:#888}
+.act-item{display:flex;align-items:flex-start;gap:10px;padding:11px 14px;border-bottom:0.5px solid #eef4ec}
+.act-item:last-child{border-bottom:none}
+.act-dot{width:8px;height:8px;border-radius:50%;background:#639922;margin-top:5px;flex-shrink:0}
+.act-dot.urgent{background:#c0392b}
+.act-dot.info{background:#2980b9}
+.act-body{flex:1}
+.act-text{font-size:13.5px;line-height:1.5;color:#1a1a1a}
+.act-tag{font-size:11px;color:#888;margin-top:2px;display:block}
+.dyk-card{background:#f0faea;border:0.5px solid #b8d9b0;border-left:3px solid #4a9040;border-radius:14px;padding:14px}
+.dyk-eyebrow{font-size:10.5px;font-weight:600;color:#2d7a25;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+.dyk-name{font-size:15px;font-weight:600;color:#1a1a1a;margin-bottom:5px}
+.dyk-text{font-size:13px;color:#444;line-height:1.65}
+.dyk-foot{display:flex;justify-content:flex-end;margin-top:10px}
+.dyk-btn{background:none;border:0.5px solid #4a9040;border-radius:20px;color:#2d7a25;font-size:12px;padding:4px 12px;cursor:pointer;font-family:inherit}
+.cat-header{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;cursor:pointer;background:#fff;border-bottom:0.5px solid #eef4ec;-webkit-tap-highlight-color:transparent}
+.cat-header:active{background:#f8fef6}
+.cat-name{font-size:14px;font-weight:600}
+.cat-right{display:flex;align-items:center;gap:8px}
+.cat-count{font-size:12px;color:#888}
+.cat-chev{font-size:16px;color:#aaa;transition:transform .2s;display:inline-block}
+.cat-chev.open{transform:rotate(180deg)}
+.subcat-header{padding:7px 14px 6px 28px;font-size:11px;font-weight:600;color:#888;background:#fafcf9;border-bottom:0.5px solid #eef4ec;text-transform:uppercase;letter-spacing:.04em}
+.plant-row{display:flex;align-items:center;justify-content:space-between;padding:10px 14px 10px 28px;border-bottom:0.5px solid #eef4ec;cursor:pointer;background:#fff;-webkit-tap-highlight-color:transparent}
+.plant-row:active{background:#f4fbf2}
+.plant-row:last-child{border-bottom:none}
+.pname{font-size:13.5px;font-weight:500}
+.psort{font-size:12px;color:#888;margin-top:1px}
+.pmeta{text-align:right;flex-shrink:0}
+.pyear{font-size:12px;color:#888}
+.ploc{font-size:11px;color:#aaa}
+.subcategory{display:none}
+.subcategory.open{display:block}
+.arch-item{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:0.5px solid #eef4ec;text-decoration:none;color:inherit}
+.arch-item:last-child{border-bottom:none}
+.arch-thumb{width:48px;height:48px;border-radius:8px;background:#e8f5e3;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:22px}
+.arch-info{flex:1}
+.arch-plant{font-size:13px;font-weight:500}
+.arch-date{font-size:11px;color:#888;margin-top:1px}
+.arch-note{font-size:11px;color:#aaa;margin-top:1px}
+.arch-arr{color:#ccc;font-size:14px}
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;align-items:flex-end}
+.modal-overlay.open{display:flex}
+.modal{background:#fff;border-radius:18px 18px 0 0;width:100%;max-height:88vh;overflow-y:auto;padding-bottom:40px;position:relative}
+.modal-grip{width:36px;height:4px;background:#ddd;border-radius:2px;margin:10px auto 0}
+.modal-close{position:absolute;right:14px;top:14px;background:#f0f0f0;border:none;border-radius:50%;width:30px;height:30px;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#555}
+.modal-img{width:100%;height:180px;object-fit:cover}
+.modal-head{padding:14px 16px 0}
+.modal-title{font-size:17px;font-weight:700}
+.modal-sub{font-size:12px;color:#888;margin-top:3px}
+.fact-section{padding:12px 16px 0}
+.fact-title{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:#4a9040;margin-bottom:8px}
+.fact-row{display:flex;padding:7px 0;border-bottom:0.5px solid #f0f0f0;font-size:13px}
+.fact-row:last-child{border-bottom:none}
+.fact-label{color:#888;width:110px;flex-shrink:0}
+.fact-val{color:#1a1a1a}
+.fact-val.warning{color:#c0392b}
+.modal-desc{padding:12px 16px 0;font-size:13px;color:#555;line-height:1.65}
+.modal-photo-link{display:block;margin:12px 16px 0;padding:10px 14px;background:#f4fbf2;border:0.5px solid #c8e0c2;border-radius:10px;text-decoration:none;font-size:13px;color:#2d7a25;font-weight:500}
+.modal-photo-link span{display:block;font-size:11px;color:#888;font-weight:400;margin-top:2px}
+.bottom-spacer{height:30px}
+</style>
+</head>
+<body>
+
+<div class="site-header">
+  <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+    <circle cx="14" cy="14" r="14" fill="rgba(255,255,255,.12)"/>
+    <path d="M14 22c0 0-8-5.5-8-10.5A8 8 0 0 1 14 4a8 8 0 0 1 8 7.5C22 16.5 14 22 14 22z" fill="#7fcf72"/>
+    <path d="M14 22V10M10 13c1.2-1.5 3-2 4-3M18 15c-1.2-1.5-3-2-4-3" stroke="rgba(255,255,255,.6)" stroke-width="1.2" stroke-linecap="round"/>
+  </svg>
+  <div><h1>Hagen Vår</h1><p>Vindernveien 5 · Oslo · H3/H4</p></div>
+</div>
+
+<div class="section" style="padding-top:16px">
+  <div class="sec-label">Ukens bilde</div>
+  <div class="card">
+    <div class="photo-wrap">
+      <img id="photoImg" src="" alt="">
+      <div class="photo-overlay">
+        <div class="photo-badge" id="photoBadge"></div>
+        <div class="photo-title" id="photoTitle"></div>
+        <div class="photo-sub" id="photoSub"></div>
+      </div>
+    </div>
+    <div class="photo-nav">
+      <button class="photo-nav-btn" onclick="prevPhoto()">← Forrige</button>
+      <a id="photoLink" class="photo-link" href="#" target="_blank">Åpne i Drive ↗</a>
+      <button class="photo-nav-btn" onclick="nextPhoto()">Neste →</button>
+    </div>
+    <div style="padding:0 12px 10px;font-size:11px;color:#aaa" id="photoCount"></div>
+  </div>
+</div>
+
+<div class="section" style="padding-top:14px">
+  <div class="sec-label">Anbefalte gjøremål — mai</div>
+  <div class="card" id="actList"></div>
+</div>
+
+<div class="section" style="padding-top:14px">
+  <div class="sec-label">Visste du at…</div>
+  <div class="dyk-card">
+    <div class="dyk-eyebrow">🌱 Plantfakta fra hagen</div>
+    <div class="dyk-name" id="dykName"></div>
+    <div class="dyk-text" id="dykText"></div>
+    <div class="dyk-foot"><button class="dyk-btn" onclick="nextDyk()">Neste plante →</button></div>
+  </div>
+</div>
+
+<div class="section" style="padding-top:14px">
+  <div class="sec-label">Arkivbilder – mai-blomstring</div>
+  <div class="card" id="archiveList"></div>
+</div>
+
+<div class="section" style="padding-top:14px;padding-bottom:16px">
+  <div class="sec-label">Alle planter i hagen</div>
+  <div class="card" id="plantList"></div>
+</div>
+
+<div class="bottom-spacer"></div>
+
+<div class="modal-overlay" id="modalOverlay" onclick="closeModalBg(event)">
+  <div class="modal" id="modal">
+    <div class="modal-grip"></div>
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <img id="mImg" class="modal-img" src="" alt="" style="display:none">
+    <div class="modal-head">
+      <div class="modal-title" id="mTitle"></div>
+      <div class="modal-sub" id="mSub"></div>
+    </div>
+    <div class="fact-section">
+      <div class="fact-title">Fra plantedatabasen</div>
+      <div id="mFacts"></div>
+    </div>
+    <div class="modal-desc" id="mDesc"></div>
+    <a id="mPhotoLink" class="modal-photo-link" href="#" target="_blank" style="display:none">
+      📸 Se bilde fra hagen<span id="mPhotoNote"></span>
+    </a>
+  </div>
+</div>
+
+<script>
+/* =============================================================
+   DATA – oppdater denne seksjonen ved endringer i hagen
+   ============================================================= */
+
+// BILDER: legg til nye øverst – Drive fil-ID fra bildedatabasen (kun 📸 hagebilde)
+const photos = [
+  {plant:"Epletre (vest for dukkestue)",date:"19. mai 2026",note:"Full blomstring. Dukkestue i bakgrunn.",badge:"🌸 Blomstring 2026",id:"1fnQQX2FiptZ2x3WA8186pFM8gWBX1IaR"},
+  {plant:"Klematis – Alpina (blå)",date:"19. mai 2026",note:"Mørke blålilla klokkeblomster på granittrist.",badge:"🌸 Blomstring 2026",id:"1rxDYYNpdoabMSo8jPAmx7j6OJePgJGwq"},
+  {plant:"Ferskentre – Frost",date:"19. apr 2025",note:"Full blomst. Vinterdekke fjernes, tulipaner foran.",badge:"🌸 Blomstring 2025",id:"1rvGBhyTHRZSFQ5x9NTXV56h0TAAskScN"},
+  {plant:"Morelltre – Lapins",date:"25. apr 2025",note:"Hvite blomster, portal synlig til venstre.",badge:"🌸 Blomstring 2025",id:"1P58rSKV0JZIUj5JfzpPqsNZheqbZ4kIC"},
+  {plant:"Magnolia – Galaxy",date:"23. apr 2025",note:"Full blomst. Dype rosa blomster.",badge:"🌸 Blomstring 2025",id:"1s2pBU0gxB1dbojUrALKDFXGN6QtkUGZr"},
+  {plant:"Klematis – Alpina (blå)",date:"14. mai 2025",note:"Blå-lilla klokkeblomster.",badge:"🌸 Blomstring 2025",id:"1UqIDlmTdeWFyXX7xb8wTSlb2u6h9WDT0"},
+  {plant:"Ferskentre – Frost",date:"5. mai 2024",note:"Rosa blomster mot hvit husvegg.",badge:"🌸 Blomstring 2024",id:"1635gOWLZp6CJZkAR617E7K2Rj0xROGsJ"},
+  {plant:"Plommetre – Opal",date:"5. mai 2024",note:"Blomstring 2024. Dukkestue i bakgrunn.",badge:"🌸 Blomstring 2024",id:"18TZYFKLgwyWZAxC6CCD7lZLzwtR8Sa-s"},
+  {plant:"Morelltre – Lapins",date:"11. mai 2024",note:"Blomstring 2024.",badge:"🌸 Blomstring 2024",id:"1zJHdOQ6_Od1asfmrSdaWzeGQElifrfCn"},
+  {plant:"Epletre (vest for dukkestue)",date:"20. mai 2022",note:"Blomstring 2022. Bred krone.",badge:"🌸 Blomstring 2022",id:"1bI-_vh6lRspJ_pbLZamdrg3i4a9oKSzp"},
+  {plant:"Syrin (lilla)",date:"29. mai 2022",note:"Full blomst. Dype lilla klaser.",badge:"🌸 Blomstring 2022",id:"1YMLPEZTa5zGlJF5mP4jmg8LsNSTpJzKD"},
+  {plant:"Ferskentre – Frost",date:"26. apr 2022",note:"Blomstring 2022. Kveldsbilde.",badge:"🌸 Blomstring 2022",id:"1f2PcMynVJMJDHVFLcXlfuOdq2Qfhns0Y"},
+];
+
+// GJØREMÅL – bytt innhold når måneden skifter
+const activities = [
+  {text:"Overvåk ferskentreet – plukk og destruer (ikke kompostér) angrepne blader med ferskenbladsyke",tag:"Plantehelse · Ferskentre Frost",urgent:true},
+  {text:"Gjødsel frukttrær (epletre, morelltre, plommetre) med nitrogentung gjødsel",tag:"Gjødsling · Frukttrær"},
+  {text:"Gjødsel og form-beskjær Gr. 3-klematis: Facination, Jackmanii og Paul Farges",tag:"Beskjæring · Klematis"},
+  {text:"Kontroller roser for bladlus – spesielt Santana som hadde kraftig angrep mai 2025",tag:"Plantehelse · Roser",urgent:true},
+  {text:"Gjødsel og beskjær Duftkaprifol langs mur mot Sverre",tag:"Stell · Klatreplanter"},
+  {text:"Plommetre Opal: følg med på pollinering – lite bier 2026, bruk pensel ved behov",tag:"Pollinering · Plommetre Opal",info:true},
+  {text:"Vann nyplantede bringebær 'Ninni' jevnlig – ikke høst mye første år",tag:"Vanning · Bærhage"},
+  {text:"Luke skvallerkål i bringebærbedet – følg tilbakevekst etter luking 19. mai",tag:"Ugras · Bringebærhage"},
+];
+
+// VISSTE DU AT – roterer daglig
+const dyks = [
+  {name:"Ferskentre 'Frost'",text:"Ferskentreet blomstret 17. mai 2026 – mer enn 2 uker forsinket fra historisk norm (ca. 26. april). I 2025 blomstret det 19. april, det tidligste registrerte. Treet har hatt tilbakevendende ferskenbladsyke siden ca. 2022."},
+  {name:"Klematis Alpina",text:"Blåalpeklematis (gruppe 1) blomstrer på fjorårets vekst tidlig om våren. Bekreftet blomstring 14. mai 2025 og 19. mai 2026. Oppnår 2,5–3 m og er hardført til H7."},
+  {name:"Morelltre – Lapins",text:"'Lapins' er selvbefruktende – en stor fordel i norsk klima. Det blomstret 25. april 2025, ekstraordinært tidlig. Normalt blomstrer det rundt 10–15. mai."},
+  {name:"Plommetre – Opal",text:"Plommetreet blomstret 3. mai 2026 – den tidligste registrerte datoen. I 2026 var det lite bier til stede, så det ble brukt pensel til manuell pollinering."},
+  {name:"Magnolia – Galaxy",text:"Magnoliaen blomstret 23. april 2025 – ekstraordinært tidlig. Normalt blomstrer den 3.–11. mai. Blomstene er sårbare for frost i tidlig blomstringsfase."},
+  {name:"Syrinhortensia – Pinky Winky",text:"To eksemplarer ved innkjørselen, plantet september 2019. Blomstene skifter fra hvit til rosa gjennom sesongen. Hydrangea paniculata vokser 2–3 m og er svært hardføre."},
+  {name:"Rose – Santana",text:"Rød klatrerose ved trappen. Hadde kraftig bladlusangrep i mai 2025 – behandlet med insektsmiddel. Hold ekstra øye med den i mai. Kjøpt Hesleberg 2022, H4, opptil 3 m."},
+  {name:"Bringebær 'Ninni'",text:"Nyplantet i 2026. Første år bør man ikke høste for mye – la planten etablere seg. Bringebærbedet slites av skvallerkål som ble luket 19. mai 2026."},
+];
+
+// ARKIVBILDER MAI
+const maiBilder = [
+  {emoji:"🌸",plant:"Klematis Alpina (blå)",date:"19. mai 2026",note:"Blålilla klokkeblomster på granittrist",id:"1rxDYYNpdoabMSo8jPAmx7j6OJePgJGwq"},
+  {emoji:"🍎",plant:"Epletre (vest for dukkestue)",date:"19. mai 2026",note:"Full blomstring, dukkestue bak",id:"1fnQQX2FiptZ2x3WA8186pFM8gWBX1IaR"},
+  {emoji:"🍑",plant:"Ferskentre – Frost",date:"19. apr 2025",note:"Full blomst, tulipaner foran",id:"1rvGBhyTHRZSFQ5x9NTXV56h0TAAskScN"},
+  {emoji:"🍒",plant:"Morelltre – Lapins",date:"25. apr 2025",note:"Tidligste registrerte blomstring",id:"1P58rSKV0JZIUj5JfzpPqsNZheqbZ4kIC"},
+  {emoji:"🌺",plant:"Magnolia – Galaxy",date:"23. apr 2025",note:"Full blomst, dype rosa blomster",id:"1s2pBU0gxB1dbojUrALKDFXGN6QtkUGZr"},
+];
+
+// PLANTER (fra PLANTEDATABASE.md)
+const plants = [
+  {cat:"Frukttrær",sub:"Epletre",name:"Epletre",sort:"Ukjent sort",year:"Gammel eier",loc:"Sør-øst hjørne",facts:[["Blomstring","Full ca. 20. mai 2026"],["Plassering","Mot nabo Sverre"]],desc:"Et av tre eldre epletær fra tidligere eier.",photoId:"1fnQQX2FiptZ2x3WA8186pFM8gWBX1IaR",photoNote:"Full blomstring 19. mai 2026"},
+  {cat:"Frukttrær",sub:"Epletre",name:"Epletre",sort:"Ukjent sort",year:"Gammel eier",loc:"Nord-øst hjørne, pallekarm",facts:[["Bekreftet","Via bilde mai 2025"]],desc:"Gammelt epletre i nord-østhjørnet. Sort ikke identifisert."},
+  {cat:"Frukttrær",sub:"Epletre",name:"Epletre",sort:"Redcats (søyleeple)",year:"2025",loc:"Nord-øst, mellom pallekarmer",facts:[["Plantet","15. mai 2025"],["Koord","ca. (4, 71)"]],desc:"Søyleeple plantet mai 2025. Vokser smalt og opprett."},
+  {cat:"Frukttrær",sub:"Morelltre",name:"Morelltre",sort:"Lapins",year:"2021",loc:"Midten av hagen",facts:[["Plantet","Sept. 2021"],["Pollinasjon","Selvbefruktende"],["Blomstring","25. apr 2025, 11. mai 2024, 10. mai 2023"],["Kjøpt","Hageland, kr. 799"]],desc:"Selvbefruktende sort. Blomstret svært tidlig i 2025.",photoId:"1P58rSKV0JZIUj5JfzpPqsNZheqbZ4kIC",photoNote:"Blomstring 25. apr 2025"},
+  {cat:"Frukttrær",sub:"Morelltre",name:"Morelltre",sort:"Stella",year:"2022",loc:"Carstens hage (svoger)",facts:[["Sort","Prunus avium 'Stella'"],["Alias","Kalles «Carsten»"]],desc:"Vokser hos svogeren og følges i felles database."},
+  {cat:"Frukttrær",sub:"Plommetre",name:"Plommetre",sort:"Opal",year:"Ukjent",loc:"Nord-øst, dukkestue",facts:[["Blomstring","3. mai 2026, 5. mai 2024"],["2026","Manuell pollinering med pensel"]],desc:"Tidligste blomstring 3. mai 2026. Krevde manuell pollinering.",photoId:"18TZYFKLgwyWZAxC6CCD7lZLzwtR8Sa-s",photoNote:"Blomstring 5. mai 2024"},
+  {cat:"Frukttrær",sub:"Ferskentre og aprikostre",name:"Ferskentre",sort:"Frost",year:"2021",loc:"Langs husvegg vest",facts:[["Plantet","Juni 2021"],["Blomstring","17. mai 2026 (forsinket), 19. apr 2025"],["Sykdom","⚠️ Ferskenbladsyke siden ca. 2022"],["Kjøpt","Hageland/Skøjens Planteskole"]],desc:"Rosa blomster mot hvit husvegg. Tilbakevendende ferskenbladsyke krever behandling tidlig mars.",photoId:"1rvGBhyTHRZSFQ5x9NTXV56h0TAAskScN",photoNote:"Full blomst 19. apr 2025"},
+  {cat:"Frukttrær",sub:"Ferskentre og aprikostre",name:"Aprikostre",sort:"Kuresia",year:"2025",loc:"Langs husvegg, sørside",facts:[["Plantet","1. mai 2025"],["Pollinasjon","Selvfertil"],["Modning","August"],["Pris","kr. 999"]],desc:"Nyplantet selvfertilt aprikostre med støtteramme."},
+  {cat:"Vinranker og drueplanter",sub:"Drueplanter",name:"Drueplante",sort:"Zilga",year:"Gammel eier",loc:"Østside hus",facts:[["Sort","Zilga (antatt)"],["Plassering","Rad ~13, kol ~65"]],desc:"Gammel drueplante fra tidligere eier. Flyttet til østsiden av huset."},
+  {cat:"Vinranker og drueplanter",sub:"Drueplanter",name:"Drueplante",sort:"Supaga",year:"Ukjent",loc:"Ved trapp, syd terrasse",facts:[["Sort","Supaga (80% sikker)"]],desc:"Sort antatt til Supaga med 80% sikkerhet."},
+  {cat:"Vinranker og drueplanter",sub:"Drueplanter",name:"Drueplante",sort:"Reform",year:"2023",loc:"Pallekarm",facts:[["Plantet","Juli 2023"]],desc:"Plantet i pallekarm juli 2023."},
+  {cat:"Roser",sub:"Klatrerose",name:"Rose – Santana",sort:"Klatrerose",year:"2022",loc:"Hjørne ved trapp",facts:[["Farge","Rød"],["Plantet","23. aug 2022"],["2025","Bladlusangrep – behandlet"]],desc:"Rød klatrerose ved trappen. Kraftig bladlusangrep mai 2025. H4, opptil 3 m."},
+  {cat:"Roser",sub:"Klatrerose",name:"Rose – Alchymist",sort:"Klatrerose",year:"2022",loc:"Portal øst",facts:[["Farge","Gul m/ rosa skjær"],["Kjøpt","Hageland, kr. 349"],["Høyde","200–250 cm"]],desc:"Klatrerose på østsiden av portalen. Gul-aprikos med sterk duft."},
+  {cat:"Roser",sub:"Klatrerose",name:"Rose – Coral Dawn",sort:"Klatrerose",year:"2022",loc:"Portal vest",facts:[["Farge","Rosa"],["Høyde","200 cm, sterk søt duft"]],desc:"Rosa klatrerose på vestsiden av portalen."},
+  {cat:"Roser",sub:"Klatrerose",name:"Rose – Kordes Moonlight",sort:"Klatrerose",year:"2019",loc:"Nord-øst hjørne",facts:[["Farge","Gul"]],desc:"Gul klatrerose ved rabarbra i nord-østhjørnet."},
+  {cat:"Roser",sub:"Stilkrose og buskrose",name:"Rose – Ingrid Bergman",sort:"Stilkrose",year:"2019",loc:"Rosebed sydvest, pos 1",facts:[["Farge","Rød"],["Gave","Fått av Rosa"]],desc:"Klassisk rød stilkrose. Kun ett eksemplar igjen."},
+  {cat:"Roser",sub:"Stilkrose og buskrose",name:"Rose – Charles Austin",sort:"Buskrose (Austin)",year:"2019/2023",loc:"Rosebed sydvest, pos 3–4",facts:[["Farge","Aprikos"],["Eksemplarer","2 stk"]],desc:"Aprikosfarget Austin-rose med god duft. To eksemplarer."},
+  {cat:"Roser",sub:"Stilkrose og buskrose",name:"Rose – Friesia",sort:"Klaserose",year:"2021",loc:"Blomsterbed professor",facts:[["Farge","Gul"],["Gave","Fra bestemor, Plantasjen"],["Høyde","70 cm"]],desc:"Gul klaserose plantet som gave fra bestemor."},
+  {cat:"Klematis",sub:"Gruppe 1",name:"Klematis – Alpina",sort:"Blå alpeklematis",year:"2024",loc:"Langs mur mot Sverre",facts:[["Gruppe","1 – minimalt beskjæres"],["Blomstring","14. mai 2025, 19. mai 2026"],["Hardighet","H7, 2,5–3 m"]],desc:"Blomstrer med hengende mørkeblå klokkeblomster tidlig om våren.",photoId:"1rxDYYNpdoabMSo8jPAmx7j6OJePgJGwq",photoNote:"Blomstring 19. mai 2026"},
+  {cat:"Klematis",sub:"Gruppe 1",name:"Klematis – Broughton Bride",sort:"Gr. 1",year:"2023",loc:"Langs mur mot Sverre",facts:[["Gruppe","1 – blomstrer apr–mai"],["Kjøpt","Hesleberg"]],desc:"Gruppe 1 – blomstrer på gammel ved tidlig om våren."},
+  {cat:"Klematis",sub:"Gruppe 3",name:"Klematis – Jackmanii",sort:"Gr. 3",year:"2021",loc:"Sørgrense, rad 55",facts:[["Gruppe","3 – beskjæres hardt mars"],["Blomstring","Sommer"]],desc:"Klassisk klematis. Beskjæres ned til 30–50 cm i mars."},
+  {cat:"Klematis",sub:"Gruppe 3",name:"Klematis – Facination",sort:"Gr. 3",year:"2024",loc:"Ved port",facts:[["Gruppe","3"],["Hardighet","H6, 3 m"]],desc:"Erstattet Ernest Markham ved porten. Blomstrer sommer."},
+  {cat:"Klematis",sub:"Gruppe 3",name:"Klematis – Paul Farges",sort:"Summer Snow",year:"Ukjent",loc:"Portal vest",facts:[["Blomstring","Juli–sept"],["Høyde","7 m, H5"]],desc:"Kraftig klematis med hvite duftende blomster. Inntil 7 m."},
+  {cat:"Klematis",sub:"Gruppe 3",name:"Klematis – Blue Angel",sort:"Gr. 3",year:"2024",loc:"Øst for carport",facts:[["Plantet","28. jul 2024"],["Blomstring","Juni–okt"],["Kjøpt","Hageland, kr. 349"]],desc:"Blomstrer lang sesong fra juni til oktober."},
+  {cat:"Klematis",sub:"Klatreplanter",name:"Duftkaprifol",sort:"Lonicera caprifolium",year:"2021",loc:"Langs mur mot Sverre, vest",facts:[["Hardighet","H5"],["Stell","Gjødsel + beskjær april og mai"]],desc:"Duftende kaprifol langs granittmuren. Bekreftet plassering mai 2026."},
+  {cat:"Busker og prydplanter",sub:"Hortensia",name:"Syrinhortensia",sort:"Pinky Winky",year:"2019",loc:"Ved innkjørsel/port",facts:[["Art","Hydrangea paniculata"],["Eksemplarer","2 stk"],["Blomstring","Fra juli – hvit til rosa"],["Høyde","2–3 m"]],desc:"To eksemplarer ved innkjørselen. Blomstene skifter fra hvit til rosa."},
+  {cat:"Busker og prydplanter",sub:"Rhododendron",name:"Rhododendron",sort:"Red Jack",year:"Ukjent",loc:"Innkjørsel, port øst",facts:[["Status","I knoppstadiet mai 2026"]],desc:"Rød rhododendron. I knoppstadiet mai 2026."},
+  {cat:"Busker og prydplanter",sub:"Rhododendron",name:"Rhododendron",sort:"Gomer Waterer",year:"2022",loc:"Innkjørsel, port nord",facts:[["Blomster","Lilakvit, gul ganeffekt"],["Blomstring","Juni, ca. 1,5 m, H3-4"]],desc:"I knoppstadiet mai 2026 – blomstring ventes snart."},
+  {cat:"Busker og prydplanter",sub:"Øvrige busker",name:"Magnolia",sort:"Galaxy",year:"Ukjent",loc:"Ved innkjørsel",facts:[["Blomstring","23. apr 2025, 11. mai 2024, 3. mai 2023"]],desc:"Storblomstret magnolia. Blomstret ekstraordinært tidlig i 2025.",photoId:"1s2pBU0gxB1dbojUrALKDFXGN6QtkUGZr",photoNote:"Full blomst 23. apr 2025"},
+  {cat:"Busker og prydplanter",sub:"Øvrige busker",name:"Gulbusk",sort:"Forsythia",year:"Gammel eier",loc:"Sør-vest, innkjørsel",facts:[["Blomstring","1. mai 2021, 10. mai 2023, 2. mai 2024, 28. apr 2025"]],desc:"En av de første som blomstrer om våren."},
+  {cat:"Busker og prydplanter",sub:"Øvrige busker",name:"Blærespirea",sort:"Diablo",year:"2022",loc:"Blomsterbed professor",facts:[["Art","Physocarpus 'Diabolo'"],["Kjennetegn","Mørkerødt bladverk"]],desc:"Kraftig busk med dekorativt mørkerødt bladverk."},
+  {cat:"Busker og prydplanter",sub:"Øvrige busker",name:"Svarthyll",sort:"Alv E",year:"2024",loc:"Nord for skjærsmintre",facts:[["Plantet","Mai 2024 (2 busker)"],["Høyde","H6, 3,0–3,5 m"]],desc:"To svarthyllbusker. Gir hvite blomster og sorte bær."},
+  {cat:"Bærplanter",sub:"Solbær",name:"Solbær",sort:"Narve Viking",year:"2021",loc:"Bærhage, vest",facts:[["Plantet","Juni 2021"],["Kjøpt","Hageland, kr. 249,90"]],desc:"Kjent norsk solbærsort. Lengst vest i bærhagen."},
+  {cat:"Bærplanter",sub:"Blåbær og bringebær",name:"Blåbær",sort:"Blue Dessert",year:"2022",loc:"Ved garasje",facts:[["Art","Vaccinium corymbosum"],["Bekreftet","Via etikett"]],desc:"Hageblåbær ved garasjen. BIO-produsert, 100 cm."},
+  {cat:"Bærplanter",sub:"Blåbær og bringebær",name:"Bringebær",sort:"Ninni + gammel sort",year:"2026",loc:"Bringebærhage, nord",facts:[["Ninni","Nyplantet 2026"],["NB","Ikke høst mye første år"],["Ugras","Skvallerkål luket 19. mai 2026"]],desc:"Kombinert bringebærhage med ny 'Ninni' og gammel sort."},
+];
+
+/* =============================================================
+   LOGIKK – ingen endringer nødvendig under her
+   ============================================================= */
+
+function driveThumb(id){return`https://drive.google.com/thumbnail?id=${id}&sz=w800`}
+function driveView(id){return`https://drive.google.com/file/d/${id}/view`}
+
+let photoIdx=Math.floor(Date.now()/(7*86400000))%photos.length;
+function showPhoto(){
+  const p=photos[photoIdx];
+  const img=document.getElementById('photoImg');
+  img.src=driveThumb(p.id);img.alt=p.plant;
+  document.getElementById('photoBadge').textContent=p.badge;
+  document.getElementById('photoTitle').textContent=p.plant;
+  document.getElementById('photoSub').textContent=p.note;
+  document.getElementById('photoLink').href=driveView(p.id);
+  document.getElementById('photoCount').textContent=`${photoIdx+1} av ${photos.length} arkivbilder · ${p.date}`;
+}
+function prevPhoto(){photoIdx=(photoIdx-1+photos.length)%photos.length;showPhoto()}
+function nextPhoto(){photoIdx=(photoIdx+1)%photos.length;showPhoto()}
+showPhoto();
+
+const al=document.getElementById('actList');
+activities.forEach(a=>{
+  const d=document.createElement('div');d.className='act-item';
+  d.innerHTML=`<div class="act-dot${a.urgent?' urgent':a.info?' info':''}"></div><div class="act-body"><div class="act-text">${a.text}</div><span class="act-tag">${a.tag}</span></div>`;
+  al.appendChild(d);
+});
+
+let dykIdx=Math.floor(Date.now()/86400000)%dyks.length;
+function showDyk(){document.getElementById('dykName').textContent=dyks[dykIdx].name;document.getElementById('dykText').textContent=dyks[dykIdx].text}
+function nextDyk(){dykIdx=(dykIdx+1)%dyks.length;showDyk()}
+showDyk();
+
+const arc=document.getElementById('archiveList');
+maiBilder.forEach(b=>{
+  const a=document.createElement('a');a.className='arch-item';a.href=driveView(b.id);a.target='_blank';
+  a.innerHTML=`<div class="arch-thumb">${b.emoji}</div><div class="arch-info"><div class="arch-plant">${b.plant}</div><div class="arch-date">${b.date}</div><div class="arch-note">${b.note}</div></div><div class="arch-arr">›</div>`;
+  arc.appendChild(a);
+});
+
+function groupBy(arr,k){const r={};arr.forEach(p=>{if(!r[p[k]])r[p[k]]=[];r[p[k]].push(p)});return r}
+const pl=document.getElementById('plantList');
+let ci=0;
+Object.entries(groupBy(plants,'cat')).forEach(([cat,ps])=>{
+  const id='cat'+ci++;
+  const subs=groupBy(ps,'sub');
+  const h=document.createElement('div');h.className='cat-header';
+  h.innerHTML=`<span class="cat-name">${cat}</span><div class="cat-right"><span class="cat-count">${ps.length} planter</span><span class="cat-chev" id="chev${id}">⌄</span></div>`;
+  h.onclick=()=>{document.getElementById(id).classList.toggle('open');document.getElementById('chev'+id).classList.toggle('open')};
+  pl.appendChild(h);
+  const sb=document.createElement('div');sb.className='subcategory';sb.id=id;
+  Object.entries(subs).forEach(([sn,sps])=>{
+    const sh=document.createElement('div');sh.className='subcat-header';sh.textContent=sn;sb.appendChild(sh);
+    sps.forEach(p=>{
+      const r=document.createElement('div');r.className='plant-row';
+      r.innerHTML=`<div><div class="pname">${p.name}</div><div class="psort">${p.sort}</div></div><div class="pmeta"><div class="pyear">${p.year}</div><div class="ploc">${p.loc.split(',')[0]}</div></div>`;
+      r.onclick=()=>openModal(p);sb.appendChild(r);
+    });
+  });
+  pl.appendChild(sb);
+});
+
+function openModal(p){
+  document.getElementById('mTitle').textContent=p.name+(p.sort&&p.sort!==p.name?' – '+p.sort:'');
+  document.getElementById('mSub').textContent=p.loc+' · Plantet '+p.year;
+  const img=document.getElementById('mImg');
+  if(p.photoId){img.src=driveThumb(p.photoId);img.style.display='block'}else img.style.display='none';
+  document.getElementById('mFacts').innerHTML=(p.facts||[]).map(([l,v])=>`<div class="fact-row"><div class="fact-label">${l}</div><div class="fact-val${v.startsWith('⚠️')?' warning':''}">${v}</div></div>`).join('');
+  document.getElementById('mDesc').textContent=p.desc||'';
+  const pl2=document.getElementById('mPhotoLink');
+  if(p.photoId){pl2.href=driveView(p.photoId);pl2.style.display='block';document.getElementById('mPhotoNote').textContent=p.photoNote?' · '+p.photoNote:''}else pl2.style.display='none';
+  document.getElementById('modalOverlay').classList.add('open');
+  document.getElementById('modal').scrollTop=0;
+}
+function closeModal(){document.getElementById('modalOverlay').classList.remove('open')}
+function closeModalBg(e){if(e.target===document.getElementById('modalOverlay'))closeModal()}
+</script>
+</body>
+</html>
